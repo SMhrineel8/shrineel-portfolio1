@@ -17,6 +17,7 @@ body {
 
 h1, h2, h3 { font-weight: 800; }
 
+/* --- Nav --- */
 .chapter-nav {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -58,10 +59,13 @@ h1, h2, h3 { font-weight: 800; }
   cursor: pointer;
   font-weight: 600;
   font-size: 0.85rem;
+  transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.chapter-controls button:hover { background: var(--ember); }
+.chapter-controls button:hover { background: var(--ember); transform: translateY(-2px); }
+.chapter-controls button:active { transform: translateY(0) scale(0.97); }
 
+/* --- Chapters --- */
 .chapter {
   min-height: 100vh;
   padding: 8rem 2rem 4rem;
@@ -81,23 +85,62 @@ h1, h2, h3 { font-weight: 800; }
   margin-bottom: 1rem;
 }
 
-/* Hero */
+/* --- Hero --- */
+.hero { position: relative; overflow: hidden; }
+
+.hero-watermark {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(6rem, 20vw, 16rem);
+  font-weight: 800;
+  color: var(--ink);
+  opacity: 0.04;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero > *:not(.hero-watermark) { position: relative; z-index: 1; }
+
 .hero-name { font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 1rem; }
 .hero-role { font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; color: var(--ember); margin-bottom: 1.5rem; }
 .hero-statement { max-width: 560px; font-size: 1.05rem; margin-bottom: 2.5rem; }
+
+.hero-photo-wrap { position: relative; width: fit-content; }
+
+.hero-photo-wrap::before {
+  content: '';
+  position: absolute;
+  top: 14px; left: 14px;
+  width: 100%; height: 100%;
+  background: var(--ember);
+  border-radius: 10px;
+  z-index: -1;
+}
+
 .hero-photo {
+  display: block;
   width: clamp(180px, 28vw, 260px);
   border-radius: 10px;
   filter: grayscale(25%) contrast(1.05);
   box-shadow: 0 12px 30px rgba(25,27,27,0.18);
 }
 
-/* About */
+/* --- Scroll reveal --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* --- About --- */
 .about-grid { display: flex; flex-direction: column; gap: 1.2rem; max-width: 640px; margin: 1.5rem 0 2rem; font-size: 1.05rem; }
 .edu-tag { display: flex; flex-direction: column; gap: 0.2rem; border-left: 3px solid var(--ember); padding-left: 1rem; }
 .edu-tag .muted { color: var(--muted); font-size: 0.9rem; }
 
-/* Work accordion */
+/* --- Work accordion --- */
 .work-list { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 2rem; }
 .work-item { border-bottom: 1px solid var(--muted); }
 .work-toggle {
@@ -111,7 +154,9 @@ h1, h2, h3 { font-weight: 800; }
   cursor: pointer;
   font-family: 'Manrope', sans-serif;
   text-align: left;
+  transition: transform 0.15s ease;
 }
+.work-toggle:hover { transform: translateX(4px); }
 .work-index { color: var(--muted); font-weight: 700; font-size: 0.9rem; }
 .work-title { flex: 1; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
 .work-tag {
@@ -132,7 +177,7 @@ h1, h2, h3 { font-weight: 800; }
 .work-link { color: var(--ember); font-weight: 600; text-decoration: none; }
 .work-link:hover { text-decoration: underline; }
 
-/* Timeline */
+/* --- Timeline --- */
 .timeline { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 2rem; }
 .timeline-item { display: grid; grid-template-columns: 160px 1fr; gap: 2rem; }
 .timeline-year { font-weight: 700; color: var(--ember); font-size: 0.9rem; }
@@ -140,17 +185,25 @@ h1, h2, h3 { font-weight: 800; }
 .timeline-role { color: var(--muted); font-weight: 600; margin-bottom: 0.6rem; }
 .timeline-content ul { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; }
 
-/* Principles */
+/* --- Principles --- */
 .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
 .principle-num { color: var(--ember); font-weight: 800; font-size: 0.9rem; }
 .principle h3 { font-size: 1.15rem; margin: 0.4rem 0 0.5rem; }
 .principle p { color: var(--muted); font-size: 0.95rem; }
 
-/* Connect */
+/* --- Connect --- */
 .connect-grid { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0 2rem; }
-.connect-link { font-size: 1.3rem; font-weight: 700; color: var(--ink); text-decoration: none; }
-.connect-link:hover { color: var(--ember); }
+.connect-link {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  width: fit-content;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.connect-link:hover { color: var(--ember); transform: translateX(4px); }
 .connect-link.muted { color: var(--muted); font-weight: 600; font-size: 1rem; }
+
 .resume-btn {
   display: inline-block;
   background: var(--ink);
@@ -160,8 +213,10 @@ h1, h2, h3 { font-weight: 800; }
   text-decoration: none;
   font-weight: 700;
   width: fit-content;
+  transition: transform 0.15s ease, background 0.15s ease;
 }
-.resume-btn:hover { background: var(--ember); }
+.resume-btn:hover { background: var(--ember); transform: translateY(-2px); }
+.resume-btn:active { transform: translateY(0) scale(0.97); }
 
 @media (max-width: 640px) {
   .chapter-links { display: none; }

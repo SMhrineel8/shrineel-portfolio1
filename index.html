@@ -1,174 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shrineel Dadia — Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shrineel Dadia — AI Builder & Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav class="chapter-nav">
-  <span class="chapter-count" id="chapterCount">01 / 06</span>
-  <div class="chapter-links" id="chapterLinks">
-    <a href="#chapter-00" data-index="0">Intro</a>
-    <a href="#chapter-01" data-index="1">About</a>
-    <a href="#chapter-02" data-index="2">Work</a>
-    <a href="#chapter-03" data-index="3">Experience</a>
-    <a href="#chapter-04" data-index="4">AI Approach</a>
-    <a href="#chapter-05" data-index="5">Connect</a>
-  </div>
-  <div class="chapter-controls">
-    <button id="prevBtn">&larr; Prev</button>
-    <button id="nextBtn">Next &rarr;</button>
-  </div>
-</nav>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <a href="#hero" class="brand">
+      <span class="brand-badge">SD</span>
+      <span class="brand-text">
+        <strong>Shrineel Dadia</strong>
+        <small>AI Builder · Operations</small>
+      </span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#experience">Experience</a>
+      <a href="#impact">Scale</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Connect</a>
+  </header>
 
-<main>
+  <main>
 
-  <section id="chapter-00" class="chapter hero">
-    <span class="hero-watermark">DADIA</span>
-    <p class="eyebrow">Portfolio — 2026</p>
-    <h1 class="hero-name">Shrineel Dadia</h1>
-    <p class="hero-role">AI Implementation&nbsp;·&nbsp;Technical Prototyping&nbsp;·&nbsp;Operations &amp; Enablement</p>
-    <p class="hero-statement">Early-career AI builder and operations professional. I prototype AI-enabled tools, integrate models and APIs, and bring the same discipline to both — scoping problems, checking data quality, documenting what I build.</p>
-    <div class="hero-photo-wrap">
-      <img class="hero-photo" src="assets/shrineel.jpg" alt="Shrineel Dadia">
-    </div>
-  </section>
+    <!-- 00: HERO -->
+    <section id="hero" class="section hero">
+      <div class="hero-watermark" aria-hidden="true">SHRINEEL</div>
+      <div class="hero-inner">
+        <div class="hero-bottom-left">
+          <p class="eyebrow">SHRINEEL DADIA · PORTFOLIO 2026</p>
+          <h1 class="hero-title">AI Implementation<br>&amp; Prototyping.</h1>
+          <p class="hero-sub">Early-career AI builder and operations professional. I prototype AI-enabled workflows, integrate APIs, and run real business operations.</p>
+          <p class="scroll-hint">Scroll to explore ↓</p>
+        </div>
 
-  <section id="chapter-01" class="chapter reveal">
-    <p class="eyebrow">01 — About</p>
-    <h2>Hi, I'm Shrineel.</h2>
-    <div class="about-grid">
-      <p>I work across two different worlds — my family's chemicals business, and independent AI prototyping — and I use the same approach in both: define the problem clearly, check the data, document what actually happened, then iterate.</p>
-      <p>At GD Dadia &amp; Co., I help build new product lines and manage client and vendor relationships — quotations, documentation, GST workflows — and look for the recurring tasks worth turning into a tracker or template. Before that, at Reprise (IPG Mediabrands), I supported paid media campaigns across 54+ accounts in 9+ markets, watching pacing and producing recurring reports.</p>
-      <p>Outside the operational work, I build AI prototypes on my own time. Some are rough. I'd rather show an honest prototype than a polished claim.</p>
-    </div>
-    <div class="edu-tag">
-      <span>Atlas SkillTech University</span>
-      <span class="muted">B.Com, Business of Management &amp; Entrepreneurship · 2019–2022 · BME Fellowship</span>
-    </div>
-  </section>
+        <div class="hero-photo-wrap">
+          <img src="assets/shrineel.jpg" alt="Shrineel Dadia" class="hero-photo">
+        </div>
 
-  <section id="chapter-02" class="chapter reveal">
-    <p class="eyebrow">02 — Selected work</p>
-    <h2>Things I've prototyped.</h2>
-    <div class="work-list" id="workList">
-      <div class="work-item">
-        <button class="work-toggle">
-          <span class="work-index">01</span>
-          <span class="work-title">AI-Enabled Indian Equities Research Terminal</span>
-          <span class="work-tag">Prototype</span>
-          <span class="work-plus">+</span>
-        </button>
-        <div class="work-panel">
-          <p>Prototyped a Bloomberg-style research workflow for Indian equities, exploring NVIDIA NIM and API-backed model functionality in a notebook-based interface. Iterated on the workflow and feature concept to test how AI-assisted analysis could fit into a structured financial research experience.</p>
-          <div class="work-tools">Google Colab · NVIDIA NIM · API integration</div>
+        <div class="hero-bottom-right">
+          <a href="#work" class="pill-btn">Explore work ↓</a>
         </div>
       </div>
-      <div class="work-item">
-        <button class="work-toggle">
-          <span class="work-index">02</span>
-          <span class="work-title">Counterfactual Self-Interpretation</span>
-          <span class="work-tag">Independent project</span>
-          <span class="work-plus">+</span>
-        </button>
-        <div class="work-panel">
-          <p>An independent, research-oriented Python codebase exploring counterfactual self-interpretation in language models.</p>
-          <div class="work-tools">Python · PyTorch · Hugging Face Transformers · scikit-learn</div>
-          <a href="https://github.com/SMhrineel8/counterfactual-self-interpretation" target="_blank" class="work-link">View repository →</a>
+    </section>
+
+    <!-- 01: ABOUT + INTERACTIVE PROFILE CARD -->
+    <section id="about" class="section">
+      <div class="about-layout">
+        <div class="about-left">
+          <p class="eyebrow">01 · ABOUT</p>
+          <h2>Hi, I'm Shrineel.</h2>
+          <p class="lead">I work across two different worlds — my family's chemicals business and independent AI prototyping — using the exact same discipline in both: define the problem clearly, verify the data, document what happened, and iterate.</p>
+          <p class="body-copy">At GD Dadia &amp; Co., I support new product-line development, B2B client outreach, vendor coordination, and GST/Tally workflows. Previously at IPG Mediabrands (Reprise), I supported paid media operations across 54+ accounts in 9+ international markets.</p>
+          <p class="body-copy">Outside work, I build AI prototypes on my own time. Some are rough. I'd rather show an honest prototype than a polished claim.</p>
+          <div class="about-actions">
+            <a href="assets/Shrineel-Dadia-Resume.pdf" download class="pill-btn">Resume ↓</a>
+            <a href="https://github.com/SMhrineel8" target="_blank" class="pill-outline">GitHub ↗</a>
+            <a href="mailto:shrineeldadia@gmail.com" class="pill-outline">Email</a>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <div class="id-card">
+            <div class="id-card-top">
+              <span>BUILDER PROFILE</span>
+              <span>MUMBAI, IN</span>
+            </div>
+            <div class="id-card-body">
+              <img src="assets/shrineel.jpg" alt="Shrineel Dadia" class="id-avatar">
+              <div>
+                <h3>Shrineel Dadia</h3>
+                <p>AI Implementation &amp; Ops</p>
+                <span class="id-status">● Open to roles</span>
+              </div>
+            </div>
+            <div class="id-card-meta">
+              <div><small>EDUCATION</small><strong>Atlas SkillTech (BME)</strong></div>
+              <div><small>EXPERIENCE</small><strong>2022 — Present</strong></div>
+            </div>
+          </div>
+
+          <div class="facts-panel">
+            <p class="facts-label">WHAT I DO</p>
+            <ul class="facts-list">
+              <li><span>01</span> Prompt engineering &amp; AI prototyping</li>
+              <li><span>02</span> Model &amp; API integration (Python / NIM)</li>
+              <li><span>03</span> Cross-market ops &amp; KPI reporting</li>
+              <li><span>04</span> Process documentation &amp; data QA</li>
+            </ul>
+            <blockquote class="facts-quote">"Start with the real problem. Check the data before trusting the output."</blockquote>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="chapter-03" class="chapter reveal">
-    <p class="eyebrow">03 — Professional experience</p>
-    <h2>Where I've worked.</h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-year">2024 — Present</div>
-        <div class="timeline-content">
-          <h3>GD Dadia &amp; Company</h3>
-          <p class="timeline-role">Partner, Business Operations &amp; Product Development</p>
-          <ul>
+    <!-- 02: PERIODIC TABLE OF MY STACK -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 · SKILLS &amp; TOOLS</p>
+          <h2>The periodic table of my stack.</h2>
+          <p class="sub-copy">18 tools across AI, Python/ML, and business operations. Filter by category or click any tile to see how I actually use it.</p>
+        </div>
+        <div class="filter-bar" id="skillFilters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="ai">AI &amp; LLMs</button>
+          <button class="filter-btn" data-filter="ml">Python &amp; ML</button>
+          <button class="filter-btn" data-filter="ops">Operations &amp; BI</button>
+          <button class="filter-btn" data-filter="dev">Dev &amp; Notebooks</button>
+        </div>
+      </div>
+
+      <div class="periodic-layout">
+        <div class="periodic-grid" id="periodicGrid"></div>
+        <aside class="skill-inspector" id="skillInspector">
+          <span class="inspector-badge" id="inspectorCat">AI &amp; LLMs</span>
+          <div class="inspector-symbol" id="inspectorSym">Cl</div>
+          <h3 id="inspectorName">Claude</h3>
+          <p id="inspectorDesc">Primary thinking and prototyping partner for scoping workflows, drafting structured specs, and testing prompt reliability.</p>
+          <div class="inspector-meta" id="inspectorUse">Used across: AI Prototyping &amp; Workflow Design</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 03: HORIZONTAL CASE STUDY SWITCHER -->
+    <section id="work" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 · SELECTED WORK</p>
+          <h2>Things I've built.</h2>
+        </div>
+      </div>
+
+      <div class="work-deck" id="workDeck">
+        <article class="work-card active" data-index="0">
+          <button class="work-spine" type="button">
+            <span class="spine-num">01</span>
+            <span class="spine-title">Indian Equities Terminal</span>
+          </button>
+          <div class="work-content">
+            <div class="work-content-left">
+              <span class="work-badge">Prototype · Financial Research</span>
+              <h3>AI-Enabled Indian Equities Research Terminal</h3>
+              <p>Prototyped a Bloomberg-style research workflow for Indian equities, exploring NVIDIA NIM and API-backed model functionality inside a notebook interface. Iterated on feature concepts to test how AI-assisted synthesis fits into structured financial research.</p>
+              <ul class="work-bullets">
+                <li>Explored NVIDIA NIM inference &amp; API-backed analysis</li>
+                <li>Structured notebook workflow for repeatable equity checks</li>
+                <li>Honest status: working concept prototype, not production</li>
+              </ul>
+              <div class="work-tags">
+                <span>Google Colab</span><span>NVIDIA NIM</span><span>API Integration</span><span>Python</span>
+              </div>
+            </div>
+            <div class="work-preview">
+              <div class="preview-header">WORKFLOW ARCHITECTURE</div>
+              <div class="preview-step"><strong>01 · Input</strong><span>Equity ticker &amp; financial query</span></div>
+              <div class="preview-step"><strong>02 · Model</strong><span>NVIDIA NIM API synthesis</span></div>
+              <div class="preview-step"><strong>03 · Output</strong><span>Structured research brief</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-index="1">
+          <button class="work-spine" type="button">
+            <span class="spine-num">02</span>
+            <span class="spine-title">Counterfactual Self-Interpretation</span>
+          </button>
+          <div class="work-content">
+            <div class="work-content-left">
+              <span class="work-badge">Independent Exploratory Project</span>
+              <h3>Counterfactual Self-Interpretation</h3>
+              <p>Developing a research-oriented Python codebase exploring counterfactual self-interpretation in language models—testing how models explain and respond to controlled input perturbations.</p>
+              <ul class="work-bullets">
+                <li>Built modular Python experiments with PyTorch &amp; Transformers</li>
+                <li>Evaluated outputs using scikit-learn analysis pipelines</li>
+                <li>Open-source repository maintained on GitHub</li>
+              </ul>
+              <div class="work-tags">
+                <span>Python</span><span>PyTorch</span><span>Hugging Face</span><span>scikit-learn</span>
+              </div>
+              <a href="https://github.com/SMhrineel8/counterfactual-self-interpretation" target="_blank" class="pill-btn">View on GitHub ↗</a>
+            </div>
+            <div class="work-preview">
+              <div class="preview-header">RESEARCH FOCUS</div>
+              <div class="preview-step"><strong>01 · Perturb</strong><span>Controlled counterfactual prompts</span></div>
+              <div class="preview-step"><strong>02 · Probe</strong><span>PyTorch &amp; Transformers inspection</span></div>
+              <div class="preview-step"><strong>03 · Measure</strong><span>Consistency &amp; interpretation checks</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-index="2">
+          <button class="work-spine" type="button">
+            <span class="spine-num">03</span>
+            <span class="spine-title">Ops &amp; Reporting Systems</span>
+          </button>
+          <div class="work-content">
+            <div class="work-content-left">
+              <span class="work-badge">Production Operations</span>
+              <h3>Cross-Market Campaign &amp; B2B Workflow Ops</h3>
+              <p>Standardized recurring reporting, pacing checks, and B2B operational documentation across international paid media accounts and domestic manufacturing/trading operations.</p>
+              <ul class="work-bullets">
+                <li>54+ accounts supported across 9+ markets at Reprise</li>
+                <li>33+ Search Query Reports, Amazon WFS &amp; Looker Studio reporting</li>
+                <li>10+ new B2B client relationships &amp; GST/Tally trackers at GD Dadia &amp; Co.</li>
+              </ul>
+              <div class="work-tags">
+                <span>Looker Studio</span><span>Excel</span><span>Google Sheets</span><span>Tally</span>
+              </div>
+            </div>
+            <div class="work-preview">
+              <div class="preview-header">OPERATIONAL IMPACT</div>
+              <div class="preview-step"><strong>54+</strong><span>International accounts supported</span></div>
+              <div class="preview-step"><strong>33+</strong><span>Recurring SQR &amp; post-buy audits</span></div>
+              <div class="preview-step"><strong>10+</strong><span>New B2B client relationships</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04: CREDENTIALS -->
+    <section id="credentials" class="section">
+      <div class="cred-layout">
+        <div class="cred-left">
+          <p class="eyebrow">04 · CREDENTIALS</p>
+          <h2>Always learning.</h2>
+          <p class="sub-copy">6 formal credentials across Responsible AI, prompt engineering, digital media, and business management.</p>
+        </div>
+        <div class="cred-list" id="credList">
+          <button class="cred-item active" type="button">
+            <span class="cred-issuer">Microsoft Learn</span>
+            <strong>Introduction to Microsoft Responsible AI Approach</strong>
+          </button>
+          <button class="cred-item" type="button">
+            <span class="cred-issuer">Microsoft Learn</span>
+            <strong>Explore Responsible AI</strong>
+          </button>
+          <button class="cred-item" type="button">
+            <span class="cred-issuer">UpGrad</span>
+            <strong>Advanced Prompt Engineering with ChatGPT</strong>
+          </button>
+          <button class="cred-item" type="button">
+            <span class="cred-issuer">Certificate</span>
+            <strong>Generative AI Mastermind</strong>
+          </button>
+          <button class="cred-item" type="button">
+            <span class="cred-issuer">Google &amp; Meta</span>
+            <strong>Google Ads &amp; Facebook Ads Certifications</strong>
+          </button>
+          <button class="cred-item" type="button">
+            <span class="cred-issuer">Atlas SkillTech University</span>
+            <strong>B.Com, Business of Management &amp; Entrepreneurship · BME Fellowship (GPA 7.25)</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: INTERACTIVE TIMELINE -->
+    <section id="experience" class="section">
+      <p class="eyebrow">05 · EDUCATION &amp; EXPERIENCE</p>
+      <h2>Where I've worked.</h2>
+
+      <div class="exp-layout">
+        <div class="exp-detail" id="expDetail">
+          <span class="exp-badge" id="expBadge">EXPERIENCE</span>
+          <h3 id="expCompany">GD Dadia &amp; Company</h3>
+          <p class="exp-role" id="expRole">Partner, Business Operations &amp; Product Development · 2024–Present</p>
+          <ul class="exp-bullets" id="expBullets">
             <li>Supported new product-line development and B2B outreach, contributing to 10+ new client relationships.</li>
-            <li>Coordinate customers and vendors; maintain purchase/sales documentation, invoicing, expenses and GST workflows in Tally.</li>
-            <li>Identify recurring coordination tasks that can be standardized through trackers and templates.</li>
+            <li>Coordinate customers and vendors; maintain purchase/sales documentation, invoicing, expense records, and GST workflows in Tally.</li>
+            <li>Identify recurring coordination and documentation tasks that can be standardized through trackers, templates, and digital workflows.</li>
           </ul>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2023 — 2024</div>
-        <div class="timeline-content">
-          <h3>IPG Mediabrands — Reprise</h3>
-          <p class="timeline-role">Paid Media Executive</p>
-          <ul>
-            <li>Supported campaign operations across 54+ accounts in 9+ international markets.</li>
-            <li>Produced Search Query Reports for 33+ accounts and recurring post-buy analyses.</li>
-            <li>Performed account hygiene checks and supported Amazon WFS pacing plus Sizmek/Microsoft Bing reporting in Looker Studio.</li>
-          </ul>
+
+        <div class="exp-years">
+          <div class="exp-big-year" id="expBigYear">2024—</div>
+          <div class="exp-tabs" id="expTabs">
+            <button class="exp-tab active" data-exp="0" type="button">2024–Present · GD Dadia &amp; Co.</button>
+            <button class="exp-tab" data-exp="1" type="button">2023–2024 · IPG Mediabrands - Reprise</button>
+            <button class="exp-tab" data-exp="2" type="button">2022–2023 · Publicis Groupe - Starcom</button>
+            <button class="exp-tab" data-exp="3" type="button">2019–2022 · Atlas SkillTech University</button>
+          </div>
         </div>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2022 — 2023</div>
-        <div class="timeline-content">
-          <h3>Publicis Groupe — Starcom</h3>
-          <p class="timeline-role">Branded Content Intern</p>
-          <ul>
-            <li>Coordinated branded-content deliverables with TVF, JioSaavn and Disney+ Hotstar.</li>
-            <li>Conducted competitor research and prepared campaign decks and weekly industry emailers for Taco Bell, Ensure and Hajmola.</li>
-          </ul>
+    </section>
+
+    <!-- 06: REAL SCALE / PROOF POINTS -->
+    <section id="impact" class="section">
+      <p class="eyebrow">06 · VERIFIED SCALE</p>
+      <h2>Operational track record.</h2>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">IPG MEDIABRANDS · REPRISE</span>
+          <div class="metric-value">54+</div>
+          <p>Campaign accounts supported across 9+ international markets.</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">SEARCH &amp; ANALYTICS</span>
+          <div class="metric-value">33+</div>
+          <p>Search Query Reports &amp; recurring post-buy analyses delivered.</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">GD DADIA &amp; CO.</span>
+          <div class="metric-value">10+</div>
+          <p>New B2B client relationships supported via product follow-ups.</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">AI &amp; RESEARCH</span>
+          <div class="metric-value">2</div>
+          <p>Active technical builds: Indian Equities Terminal &amp; Counterfactual Self-Interpretation.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="chapter-04" class="chapter reveal">
-    <p class="eyebrow">04 — How I think about AI</p>
-    <h2>Prototyping, honestly.</h2>
-    <div class="principles">
-      <div class="principle">
-        <span class="principle-num">01</span>
-        <h3>Start with the real problem.</h3>
-        <p>I scope what's actually being solved before picking a model or API — the tool follows the problem, not the other way round.</p>
+    <!-- 07: CONTACT -->
+    <section id="contact" class="section contact-section">
+      <p class="eyebrow">07 · LET'S CONNECT</p>
+      <h2>Let's build something useful.</h2>
+      <div class="contact-card">
+        <div class="contact-links">
+          <a href="mailto:shrineeldadia@gmail.com">shrineeldadia@gmail.com</a>
+          <a href="tel:+919833129294">+91 98331 29294</a>
+          <a href="https://github.com/SMhrineel8" target="_blank">github.com/SMhrineel8 ↗</a>
+          <span class="muted">Mumbai, India</span>
+        </div>
+        <a href="assets/Shrineel-Dadia-Resume.pdf" download class="pill-btn">Download résumé ↓</a>
       </div>
-      <div class="principle">
-        <span class="principle-num">02</span>
-        <h3>Check the data before trusting the output.</h3>
-        <p>Most failures I've hit trace back to data quality, not model quality. I check inputs before I check prompts.</p>
-      </div>
-      <div class="principle">
-        <span class="principle-num">03</span>
-        <h3>Label a prototype as a prototype.</h3>
-        <p>Both projects on this site are exploratory. I'd rather be precise about what's built versus what's still being tested.</p>
-      </div>
-      <div class="principle">
-        <span class="principle-num">04</span>
-        <h3>Keep a human in the loop.</h3>
-        <p>I've studied responsible AI practices through Microsoft Learn, and build with oversight in mind by default, not as an afterthought.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="chapter-05" class="chapter reveal">
-    <p class="eyebrow">05 — Let's connect</p>
-    <h2>Get in touch.</h2>
-    <div class="connect-grid">
-      <a href="mailto:shrineeldadia@gmail.com" class="connect-link">shrineeldadia@gmail.com</a>
-      <a href="tel:+919833129294" class="connect-link">+91 98331 29294</a>
-      <a href="https://github.com/SMhrineel8" target="_blank" class="connect-link">github.com/SMhrineel8</a>
-      <span class="connect-link muted">Mumbai, India</span>
-    </div>
-    <a href="assets/Shrineel-Dadia-Resume.pdf" download class="resume-btn">Download résumé ↓</a>
-  </section>
+  </main>
 
-</main>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

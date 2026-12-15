@@ -42,3 +42,11 @@ document.querySelectorAll('.work-toggle').forEach(btn => {
     btn.parentElement.classList.toggle('open');
   });
 });
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));

@@ -1,171 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shrineel Dadia — Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<nav class="chapter-nav">
-  <span class="chapter-count" id="chapterCount">01 / 06</span>
-  <div class="chapter-links" id="chapterLinks">
-    <a href="#chapter-00" data-index="0">Intro</a>
-    <a href="#chapter-01" data-index="1">About</a>
-    <a href="#chapter-02" data-index="2">Work</a>
-    <a href="#chapter-03" data-index="3">Experience</a>
-    <a href="#chapter-04" data-index="4">AI Approach</a>
-    <a href="#chapter-05" data-index="5">Connect</a>
-  </div>
-  <div class="chapter-controls">
-    <button id="prevBtn">&larr; Prev</button>
-    <button id="nextBtn">Next &rarr;</button>
-  </div>
-</nav>
-
-<main>
-
-  <section id="chapter-00" class="chapter hero">
-    <p class="eyebrow">Portfolio — 2026</p>
-    <h1 class="hero-name">Shrineel Dadia</h1>
-    <p class="hero-role">AI Implementation&nbsp;·&nbsp;Technical Prototyping&nbsp;·&nbsp;Operations &amp; Enablement</p>
-    <p class="hero-statement">Early-career AI builder and operations professional. I prototype AI-enabled tools, integrate models and APIs, and bring the same discipline to both — scoping problems, checking data quality, documenting what I build.</p>
-    <img class="hero-photo" src="assets/shrineel.jpg" alt="Shrineel Dadia">
-  </section>
-
-  <section id="chapter-01" class="chapter">
-    <p class="eyebrow">01 — About</p>
-    <h2>Hi, I'm Shrineel.</h2>
-    <div class="about-grid">
-      <p>I work across two different worlds — my family's chemicals business, and independent AI prototyping — and I use the same approach in both: define the problem clearly, check the data, document what actually happened, then iterate.</p>
-      <p>At GD Dadia &amp; Co., I help build new product lines and manage client and vendor relationships — quotations, documentation, GST workflows — and look for the recurring tasks worth turning into a tracker or template. Before that, at Reprise (IPG Mediabrands), I supported paid media campaigns across 54+ accounts in 9+ markets, watching pacing and producing recurring reports.</p>
-      <p>Outside the operational work, I build AI prototypes on my own time. Some are rough. I'd rather show an honest prototype than a polished claim.</p>
-    </div>
-    <div class="edu-tag">
-      <span>Atlas SkillTech University</span>
-      <span class="muted">B.Com, Business of Management &amp; Entrepreneurship · 2019–2022 · BME Fellowship</span>
-    </div>
-  </section>
-
-  <section id="chapter-02" class="chapter">
-    <p class="eyebrow">02 — Selected work</p>
-    <h2>Things I've prototyped.</h2>
-    <div class="work-list" id="workList">
-      <div class="work-item">
-        <button class="work-toggle">
-          <span class="work-index">01</span>
-          <span class="work-title">AI-Enabled Indian Equities Research Terminal</span>
-          <span class="work-tag">Prototype</span>
-          <span class="work-plus">+</span>
-        </button>
-        <div class="work-panel">
-          <p>Prototyped a Bloomberg-style research workflow for Indian equities, exploring NVIDIA NIM and API-backed model functionality in a notebook-based interface. Iterated on the workflow and feature concept to test how AI-assisted analysis could fit into a structured financial research experience.</p>
-          <div class="work-tools">Google Colab · NVIDIA NIM · API integration</div>
+<section id="chapter-00" class="chapter hero">
+    <div class="hero-watermark" aria-hidden="true">SHRINEEL</div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">00 — Portfolio / 2026</p>
+        <h1 class="hero-name">Shrineel Dadia</h1>
+        <p class="hero-role">AI Implementation · Technical Prototyping · Operations &amp; Enablement</p>
+        <p class="hero-statement">Early-career AI builder and operations professional. I prototype AI-enabled tools, integrate models and APIs, and bring the same discipline to both — scoping problems, checking data quality, documenting what I build.</p>
+        <div class="hero-actions">
+          <a href="#chapter-02" class="btn-primary">Explore prototypes →</a>
+          <a href="assets/Shrineel-Dadia-Resume.pdf" download class="btn-secondary">Download résumé ↓</a>
         </div>
       </div>
-      <div class="work-item">
-        <button class="work-toggle">
-          <span class="work-index">02</span>
-          <span class="work-title">Counterfactual Self-Interpretation</span>
-          <span class="work-tag">Independent project</span>
-          <span class="work-plus">+</span>
-        </button>
-        <div class="work-panel">
-          <p>An independent, research-oriented Python codebase exploring counterfactual self-interpretation in language models.</p>
-          <div class="work-tools">Python · PyTorch · Hugging Face Transformers · scikit-learn</div>
-          <a href="https://github.com/SMhrineel8/counterfactual-self-interpretation" target="_blank" class="work-link">View repository →</a>
+      <div class="hero-media">
+        <img class="hero-photo" src="assets/shrineel.jpg" alt="Shrineel Dadia">
+        <div class="hero-caption">
+          <span>Mumbai, India</span>
+          <span>Open to AI Implementation &amp; Enablement</span>
         </div>
       </div>
     </div>
   </section>
-
-  <section id="chapter-03" class="chapter">
-    <p class="eyebrow">03 — Professional experience</p>
-    <h2>Where I've worked.</h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-year">2024 — Present</div>
-        <div class="timeline-content">
-          <h3>GD Dadia &amp; Company</h3>
-          <p class="timeline-role">Partner, Business Operations &amp; Product Development</p>
-          <ul>
-            <li>Supported new product-line development and B2B outreach, contributing to 10+ new client relationships.</li>
-            <li>Coordinate customers and vendors; maintain purchase/sales documentation, invoicing, expenses and GST workflows in Tally.</li>
-            <li>Identify recurring coordination tasks that can be standardized through trackers and templates.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2023 — 2024</div>
-        <div class="timeline-content">
-          <h3>IPG Mediabrands — Reprise</h3>
-          <p class="timeline-role">Paid Media Executive</p>
-          <ul>
-            <li>Supported campaign operations across 54+ accounts in 9+ international markets.</li>
-            <li>Produced Search Query Reports for 33+ accounts and recurring post-buy analyses.</li>
-            <li>Performed account hygiene checks and supported Amazon WFS pacing plus Sizmek/Microsoft Bing reporting in Looker Studio.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2022 — 2023</div>
-        <div class="timeline-content">
-          <h3>Publicis Groupe — Starcom</h3>
-          <p class="timeline-role">Branded Content Intern</p>
-          <ul>
-            <li>Coordinated branded-content deliverables with TVF, JioSaavn and Disney+ Hotstar.</li>
-            <li>Conducted competitor research and prepared campaign decks and weekly industry emailers for Taco Bell, Ensure and Hajmola.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="chapter-04" class="chapter">
-    <p class="eyebrow">04 — How I think about AI</p>
-    <h2>Prototyping, honestly.</h2>
-    <div class="principles">
-      <div class="principle">
-        <span class="principle-num">01</span>
-        <h3>Start with the real problem.</h3>
-        <p>I scope what's actually being solved before picking a model or API — the tool follows the problem, not the other way round.</p>
-      </div>
-      <div class="principle">
-        <span class="principle-num">02</span>
-        <h3>Check the data before trusting the output.</h3>
-        <p>Most failures I've hit trace back to data quality, not model quality. I check inputs before I check prompts.</p>
-      </div>
-      <div class="principle">
-        <span class="principle-num">03</span>
-        <h3>Label a prototype as a prototype.</h3>
-        <p>Both projects on this site are exploratory. I'd rather be precise about what's built versus what's still being tested.</p>
-      </div>
-      <div class="principle">
-        <span class="principle-num">04</span>
-        <h3>Keep a human in the loop.</h3>
-        <p>I've studied responsible AI practices through Microsoft Learn, and build with oversight in mind by default, not as an afterthought.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="chapter-05" class="chapter">
-    <p class="eyebrow">05 — Let's connect</p>
-    <h2>Get in touch.</h2>
-    <div class="connect-grid">
-      <a href="mailto:shrineeldadia@gmail.com" class="connect-link">shrineeldadia@gmail.com</a>
-      <a href="tel:+919833129294" class="connect-link">+91 98331 29294</a>
-      <a href="https://github.com/SMhrineel8" target="_blank" class="connect-link">github.com/SMhrineel8</a>
-      <span class="connect-link muted">Mumbai, India</span>
-    </div>
-    <a href="assets/Shrineel-Dadia-Resume.pdf" download class="resume-btn">Download résumé ↓</a>
-  </section>
-
-</main>
-
-<script src="script.js"></script>
-</body>
-</html>

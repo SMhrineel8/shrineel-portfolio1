@@ -36,3 +36,9 @@ nextBtn.addEventListener('click', () => {
 });
 
 setActive(0);
+
+document.querySelectorAll('.work-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.parentElement.classList.toggle('open');
+  });
+});

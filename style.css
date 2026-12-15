@@ -1,1 +1,59 @@
+:root {
+  --paper: #F4F1EA;
+  --ink: #191B1B;
+  --ember: #D66B45;
+  --white: #FFFFFF;
+  --muted: #777A75;
+}
 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-weight: 800; }
+
+.chapter-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--muted);
+  z-index: 100;
+}
+
+.chapter-count {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.chapter-controls button {
+  font-family: 'Manrope', sans-serif;
+  background: var(--ink);
+  color: var(--white);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  margin-left: 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.chapter-controls button:hover {
+  background: var(--ember);
+}
+
+.chapter {
+  min-height: 100vh;
+  padding: 8rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

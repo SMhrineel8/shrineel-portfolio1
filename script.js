@@ -1,10 +1,32 @@
-// 1. Scroll Progress Bar & Reveal Observer
+// 1. Custom Cursor + Scroll Progress + Footer Year + Mobile Menu
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+window.addEventListener('mousemove', (e) => {
+  if (!dot || !ring) return;
+  dot.style.left = `${e.clientX}px`;
+  dot.style.top = `${e.clientY}px`;
+  ring.style.left = `${e.clientX}px`;
+  ring.style.top = `${e.clientY}px`;
+});
+document.querySelectorAll('[data-cursor="hover"]').forEach(el => {
+  el.addEventListener('mouseenter', () => ring?.classList.add('hover'));
+  el.addEventListener('mouseleave', () => ring?.classList.remove('hover'));
+});
+
 const scrollProgress = document.getElementById('scrollProgress');
 window.addEventListener('scroll', () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   scrollProgress.style.width = `${(window.scrollY / max) * 100}%`;
 });
 
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+const burger = document.getElementById('navBurger');
+const navLinksEl = document.getElementById('navLinks');
+burger?.addEventListener('click', () => navLinksEl.classList.toggle('open'));
+
+// 2. Reveal Observer
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) e.target.classList.add('visible');
@@ -12,7 +34,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-// 2. Hero Mouse Parallax on Floating Cards
+// 3. Hero Parallax + Subtle 3D Tilt
 document.getElementById('hero').addEventListener('mousemove', (e) => {
   const x = (e.clientX / window.innerWidth - 0.5);
   const y = (e.clientY / window.innerHeight - 0.5);
@@ -22,7 +44,7 @@ document.getElementById('hero').addEventListener('mousemove', (e) => {
   });
 });
 
-// 3. 3D Perspective Work Carousel
+// 4. 3D Perspective Work Carousel
 const cCards = document.querySelectorAll('.c-card');
 const cCounter = document.getElementById('cCounter');
 let cIdx = 1;
@@ -36,7 +58,7 @@ cCards.forEach(c => c.addEventListener('click', () => updateCarousel(Number(c.da
 document.getElementById('cPrev').addEventListener('click', () => updateCarousel(cIdx - 1));
 document.getElementById('cNext').addEventListener('click', () => updateCarousel(cIdx + 1));
 
-// 4. Interactive Project Output Previews
+// 5. Interactive Project Output Previews
 const DEMOS = {
   equities: {
     reliance: { title: 'RELIANCE.NS · Structured Synthesis (Sample)', text: 'Workflow: Fetch NSE snapshot → NVIDIA NIM API summary → Flag data-quality gaps before analyst review. Status: Working prototype.' },
@@ -64,71 +86,118 @@ document.querySelectorAll('.demo-tabs').forEach(group => {
   });
 });
 
-// 5. Draggable Stack Bubble Arena
+// 6. 2D Gravity + Collision + Draggable Stack Bubbles
 const STACK = [
-  { name: 'Claude', cat: 'ai', label: 'AI & LLMs', style: 'ember', desc: 'Primary thinking and prototyping partner for scoping workflows and testing prompt reliability.' },
-  { name: 'Claude Code', cat: 'ai', label: 'AI & LLMs', style: 'ink', desc: 'Agentic coding workflow for iterating on prototypes, scripts, and web builds rapidly.' },
-  { name: 'Claude Cowork', cat: 'ai', label: 'AI & LLMs', style: '', desc: 'Collaborative AI workspace for structured analysis, documentation, and operations.' },
-  { name: 'NVIDIA NIM', cat: 'ai', label: 'AI & LLMs', style: 'ember', desc: 'Explored API-backed model inference for the Indian Equities Research Terminal prototype.' },
-  { name: 'ChatGPT', cat: 'ai', label: 'AI & LLMs', style: '', desc: 'Prompt engineering and comparative model testing across research workflows.' },
-  { name: 'Cursor', cat: 'ai', label: 'AI & LLMs', style: 'ink', desc: 'AI-assisted IDE for writing, refactoring, and debugging Python and web builds.' },
-  { name: 'OpenAI Codex', cat: 'ai', label: 'AI & LLMs', style: '', desc: 'Code generation and API integration experimentation across prototypes.' },
-  { name: 'Python', cat: 'ml', label: 'Python & ML', style: 'ink', desc: 'Core language for research scripts, model experiments, and API prototypes.' },
-  { name: 'PyTorch', cat: 'ml', label: 'Python & ML', style: 'ember', desc: 'Used in independent research exploring counterfactual self-interpretation.' },
-  { name: 'Transformers', cat: 'ml', label: 'Python & ML', style: '', desc: 'Hugging Face library for loading, probing, and evaluating language models.' },
-  { name: 'pandas', cat: 'ml', label: 'Python & ML', style: '', desc: 'Structured data cleaning, transformation, and quality checks before analysis.' },
-  { name: 'NumPy', cat: 'ml', label: 'Python & ML', style: '', desc: 'Numerical computation supporting Python ML experiments.' },
-  { name: 'scikit-learn', cat: 'ml', label: 'Python & ML', style: '', desc: 'Evaluation metrics and analysis pipelines in the counterfactual repo.' },
-  { name: 'Google Colab', cat: 'ml', label: 'Python & ML', style: '', desc: 'Notebook environment used to prototype the Indian Equities Research Terminal.' },
-  { name: 'Looker Studio', cat: 'ops', label: 'Operations & BI', style: 'ink', desc: 'Sizmek and Microsoft Bing campaign reporting across 54+ accounts at Reprise.' },
-  { name: 'Excel', cat: 'ops', label: 'Operations & BI', style: '', desc: 'Pacing trackers, 33+ Search Query Reports, and post-buy analyses.' },
-  { name: 'Google Sheets', cat: 'ops', label: 'Operations & BI', style: '', desc: 'Standardized trackers and templates for recurring coordination tasks.' },
-  { name: 'Tally', cat: 'ops', label: 'Operations & BI', style: 'ember', desc: 'Invoicing, purchase/sales records, expenses, and GST workflows at GD Dadia & Co.' }
+  { name: 'Claude', cat: 'ai', label: 'AI & LLMs', style: 'ember', r: 44, desc: 'Primary thinking and prototyping partner for scoping workflows and testing prompt reliability.' },
+  { name: 'Claude Code', cat: 'ai', label: 'AI & LLMs', style: 'ink', r: 46, desc: 'Agentic coding workflow for iterating on prototypes, scripts, and web builds rapidly.' },
+  { name: 'Claude Cowork', cat: 'ai', label: 'AI & LLMs', style: '', r: 46, desc: 'Collaborative AI workspace for structured analysis, documentation, and operations.' },
+  { name: 'NVIDIA NIM', cat: 'ai', label: 'AI & LLMs', style: 'ember', r: 44, desc: 'Explored API-backed model inference for the Indian Equities Research Terminal prototype.' },
+  { name: 'ChatGPT', cat: 'ai', label: 'AI & LLMs', style: '', r: 40, desc: 'Prompt engineering and comparative model testing across research workflows.' },
+  { name: 'Cursor', cat: 'ai', label: 'AI & LLMs', style: 'ink', r: 38, desc: 'AI-assisted IDE for writing, refactoring, and debugging Python and web builds.' },
+  { name: 'Codex', cat: 'ai', label: 'AI & LLMs', style: '', r: 36, desc: 'Code generation and API integration experimentation across prototypes.' },
+  { name: 'Python', cat: 'ml', label: 'Python & ML', style: 'ink', r: 44, desc: 'Core language for research scripts, model experiments, and API prototypes.' },
+  { name: 'PyTorch', cat: 'ml', label: 'Python & ML', style: 'ember', r: 42, desc: 'Used in independent research exploring counterfactual self-interpretation.' },
+  { name: 'Transformers', cat: 'ml', label: 'Python & ML', style: '', r: 46, desc: 'Hugging Face library for loading, probing, and evaluating language models.' },
+  { name: 'pandas', cat: 'ml', label: 'Python & ML', style: '', r: 38, desc: 'Structured data cleaning, transformation, and quality checks before analysis.' },
+  { name: 'NumPy', cat: 'ml', label: 'Python & ML', style: '', r: 36, desc: 'Numerical computation supporting Python ML experiments.' },
+  { name: 'scikit-learn', cat: 'ml', label: 'Python & ML', style: '', r: 44, desc: 'Evaluation metrics and analysis pipelines in the counterfactual repo.' },
+  { name: 'Colab', cat: 'ml', label: 'Python & ML', style: '', r: 36, desc: 'Notebook environment used to prototype the Indian Equities Research Terminal.' },
+  { name: 'Looker Studio', cat: 'ops', label: 'Operations & BI', style: 'ink', r: 46, desc: 'Sizmek and Microsoft Bing campaign reporting across 54+ accounts at Reprise.' },
+  { name: 'Excel', cat: 'ops', label: 'Operations & BI', style: '', r: 36, desc: 'Pacing trackers, 33+ Search Query Reports, and post-buy analyses.' },
+  { name: 'Sheets', cat: 'ops', label: 'Operations & BI', style: '', r: 38, desc: 'Standardized trackers and templates for recurring coordination tasks.' },
+  { name: 'Tally', cat: 'ops', label: 'Operations & BI', style: 'ember', r: 38, desc: 'Invoicing, purchase/sales records, expenses, and GST workflows at GD Dadia & Co.' }
 ];
 
 const arena = document.getElementById('bubbleArena');
-function buildBubbles() {
-  arena.innerHTML = '';
-  const w = arena.clientWidth || 900;
-  const cols = 6;
+const bodies = [];
+
+function initPhysics() {
+  const W = arena.clientWidth || 900;
+  const H = arena.clientHeight || 420;
   STACK.forEach((item, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = `stack-bubble ${item.style}`;
-    b.dataset.cat = item.cat;
-    b.textContent = item.name;
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = `stack-bubble ${item.style}`;
+    el.dataset.cat = item.cat;
+    el.textContent = item.name;
+    el.style.width = `${item.r * 2}px`;
+    el.style.height = `${item.r * 2}px`;
+    arena.appendChild(el);
 
-    const col = i % cols;
-    const row = Math.floor(i / cols);
-    const left = Math.min(w - 150, Math.max(16, (col * (w / cols)) + (row % 2 ? 22 : 8)));
-    const top = 28 + row * 102 + (col % 2 ? 18 : 0);
-    b.style.left = `${left}px`;
-    b.style.top = `${top}px`;
+    const body = {
+      el, item, r: item.r,
+      x: 60 + ((i * 73) % (W - 120)),
+      y: 30 + Math.floor(i / 6) * 55,
+      vx: (Math.random() - 0.5) * 2,
+      vy: 0,
+      drag: false
+    };
 
-    let dragging = false, startX, startY, origX, origY, moved = false;
-    b.addEventListener('pointerdown', (e) => {
-      dragging = true; moved = false;
-      startX = e.clientX; startY = e.clientY;
-      origX = parseFloat(b.style.left); origY = parseFloat(b.style.top);
-      b.setPointerCapture(e.pointerId);
-    });
-    b.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX, dy = e.clientY - startY;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
-      b.style.left = `${Math.max(8, Math.min(arena.clientWidth - b.offsetWidth - 8, origX + dx))}px`;
-      b.style.top = `${Math.max(8, Math.min(arena.clientHeight - b.offsetHeight - 8, origY + dy))}px`;
-    });
-    b.addEventListener('pointerup', () => {
-      dragging = false;
+    let offsetX = 0, offsetY = 0;
+    el.addEventListener('pointerdown', (e) => {
+      body.drag = true;
+      const rect = arena.getBoundingClientRect();
+      offsetX = e.clientX - rect.left - body.x;
+      offsetY = e.clientY - rect.top - body.y;
+      el.setPointerCapture(e.pointerId);
       document.getElementById('rCat').textContent = item.label;
       document.getElementById('rName').textContent = item.name;
       document.getElementById('rDesc').textContent = item.desc;
     });
-    arena.appendChild(b);
+    el.addEventListener('pointermove', (e) => {
+      if (!body.drag) return;
+      const rect = arena.getBoundingClientRect();
+      const nx = e.clientX - rect.left - offsetX;
+      const ny = e.clientY - rect.top - offsetY;
+      body.vx = (nx - body.x) * 0.4;
+      body.vy = (ny - body.y) * 0.4;
+      body.x = nx; body.y = ny;
+    });
+    el.addEventListener('pointerup', () => { body.drag = false; });
+    bodies.push(body);
   });
+
+  function step() {
+    const W = arena.clientWidth, H = arena.clientHeight;
+    for (let i = 0; i < bodies.length; i++) {
+      const b = bodies[i];
+      if (!b.drag) {
+        b.vy += 0.35;
+        b.vx *= 0.99;
+        b.vy *= 0.99;
+        b.x += b.vx;
+        b.y += b.vy;
+
+        if (b.x < b.r) { b.x = b.r; b.vx *= -0.6; }
+        if (b.x > W - b.r) { b.x = W - b.r; b.vx *= -0.6; }
+        if (b.y < b.r) { b.y = b.r; b.vy *= -0.6; }
+        if (b.y > H - b.r - 12) { b.y = H - b.r - 12; b.vy *= -0.5; }
+      }
+      for (let j = i + 1; j < bodies.length; j++) {
+        const o = bodies[j];
+        const dx = o.x - b.x, dy = o.y - b.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const minDist = b.r + o.r + 3;
+        if (dist < minDist) {
+          const overlap = (minDist - dist) * 0.5;
+          const nx = dx / dist, ny = dy / dist;
+          if (!b.drag) { b.x -= nx * overlap; b.y -= ny * overlap; }
+          if (!o.drag) { o.x += nx * overlap; o.y += ny * overlap; }
+          const dvx = b.vx - o.vx, dvy = b.vy - o.vy;
+          const dotP = dvx * nx + dvy * ny;
+          if (dotP > 0) {
+            if (!b.drag) { b.vx -= dotP * nx * 0.5; b.vy -= dotP * ny * 0.5; }
+            if (!o.drag) { o.vx += dotP * nx * 0.5; o.vy += dotP * ny * 0.5; }
+          }
+        }
+      }
+      b.el.style.transform = `translate(${b.x - b.r}px, ${b.y - b.r}px)`;
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
 }
-buildBubbles();
+initPhysics();
 
 document.querySelectorAll('.s-filter').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -141,7 +210,7 @@ document.querySelectorAll('.s-filter').forEach(btn => {
   });
 });
 
-// 6. Orbital Journey Timeline
+// 7. Orbital Journey Timeline
 const JOURNEY = [
   {
     year: '2024—', idx: '01 / 04', type: 'EXPERIENCE',
@@ -193,7 +262,7 @@ document.querySelectorAll('.dial-node').forEach(node => {
   });
 });
 
-// 7. Copy Email Button
+// 8. Copy Email Button
 const copyBtn = document.getElementById('copyEmailBtn');
 copyBtn.addEventListener('click', () => {
   navigator.clipboard.writeText('shrineeldadia@gmail.com');

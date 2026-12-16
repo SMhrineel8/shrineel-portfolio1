@@ -1,0 +1,19 @@
+.hero-portrait{max-width:430px;aspect-ratio:4/5;object-position:57% center;border:0;box-shadow:none;-webkit-mask-image:radial-gradient(ellipse 70% 68% at 50% 46%,#000 55%,transparent);mask-image:radial-gradient(ellipse 70% 68% at 50% 46%,#000 55%,transparent)}
+.bubble-arena{touch-action:pan-y}.stack-bubble{touch-action:none}
+.marquee{position:absolute;top:5rem;left:0;right:0;overflow:hidden;opacity:.28;pointer-events:none}
+.marquee>div{display:flex;width:max-content;animation:slide 45s linear infinite}
+.m-card{width:260px;height:150px;margin-right:1rem;padding:1.1rem;border:1px solid var(--dark-border);border-radius:14px;background:var(--ink-2);display:flex;flex-direction:column;justify-content:space-between}
+.m-card small,.m-card span{font-size:.65rem;color:var(--ember)}
+.pin{height:260vh;width:100vw;margin:0 0 4rem calc(50% - 50vw);overflow:clip}
+.pin>.portal-wrap{position:sticky;top:0;height:100vh;max-width:1100px;margin:0 auto;padding:0 2rem;align-content:center;grid-template-rows:auto auto}
+.pin .arch-portal{position:relative;z-index:3;will-change:auto;transition:none}
+.about-section.pinned{padding-top:0}
+.w{transition:opacity .3s;opacity:.15}.w.on{opacity:1}
+@media(min-width:901px) and (min-height:650px){.proj-row{position:sticky;top:calc(90px + var(--i,0)*22px)}}
+@media(prefers-reduced-motion:no-preference){
+.hero-eyebrow,.hero-title,.hero-sub,.hero-actions{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.hero-title{animation-delay:.12s}.hero-sub{animation-delay:.24s}.hero-copy .hero-actions{animation-delay:.36s}
+.journey-card.swap>*,#jBullets li{animation:rise .5s both}}
+@media(prefers-reduced-motion:reduce){.marquee>div{animation:none}.w{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@keyframes slide{to{transform:translateX(-50%)}}

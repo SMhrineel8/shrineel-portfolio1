@@ -1,0 +1,9 @@
+# 1. Put vercel.json next to index.html in your local repo
+#    (copy it from where I saved it to your repo root)
+
+# 2. Stage and commit
+git add vercel.json
+git commit -m "Add Vercel config (static site, no build, security headers)"
+
+# 3. Push to GitHub
+git push origin main

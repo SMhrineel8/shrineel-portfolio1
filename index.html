@@ -4,27 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shrineel Dadia — AI Builder & Operations</title>
+  <meta name="description" content="Shrineel Dadia — AI builder and operations professional. Prototyping AI-enabled workflows, integrating APIs, and running real business operations.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Scroll progress bar -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
+  <!-- Noise + grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
   <!-- Navigation -->
-  <header class="topbar">
-    <a href="#hero" class="brand">Shrineel<span class="dot">.</span></a>
+  <header class="topbar" id="topbar">
+    <a href="#hero" class="brand" data-cursor="hover">Shrineel<span class="dot">.</span></a>
     <nav class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#carousel">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#stack">Skills</a>
-      <a href="#journey">Journey</a>
-      <a href="#proof">Proof</a>
+      <a href="#about" data-cursor="hover">About</a>
+      <a href="#carousel" data-cursor="hover">Work</a>
+      <a href="#projects" data-cursor="hover">Projects</a>
+      <a href="#stack" data-cursor="hover">Skills</a>
+      <a href="#journey" data-cursor="hover">Journey</a>
+      <a href="#proof" data-cursor="hover">Proof</a>
     </nav>
-    <a href="#contact" class="nav-cta">Contact</a>
+    <a href="#contact" class="nav-cta" data-cursor="hover">Contact</a>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Menu">
+      <span></span><span></span>
+    </button>
   </header>
 
   <main>
@@ -32,19 +44,20 @@
     <!-- 00: DARK EDITORIAL HERO (Parallax Cards + Studio Portrait) -->
     <section id="hero" class="hero">
       <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
 
       <!-- Ambient floating preview cards behind portrait -->
-      <div class="float-card fc-1" data-speed="18">
+      <div class="float-card fc-1" data-speed="18" data-tilt>
         <span class="fc-tag">PROTOTYPE</span>
         <strong>Indian Equities Terminal</strong>
         <small>Google Colab · NVIDIA NIM</small>
       </div>
-      <div class="float-card fc-2" data-speed="-22">
+      <div class="float-card fc-2" data-speed="-22" data-tilt>
         <span class="fc-tag">RESEARCH</span>
         <strong>Counterfactual AI</strong>
         <small>PyTorch · Transformers</small>
       </div>
-      <div class="float-card fc-3" data-speed="14">
+      <div class="float-card fc-3" data-speed="14" data-tilt>
         <span class="fc-tag">OPERATIONS</span>
         <strong>54+ Accounts · 9+ Markets</strong>
         <small>IPG Mediabrands — Reprise</small>
@@ -52,17 +65,23 @@
 
       <div class="hero-container">
         <div class="hero-copy reveal">
-          <p class="hero-eyebrow">HI, I'M SHRINEEL DADIA</p>
+          <p class="hero-eyebrow"><span class="dot-pulse"></span>HI, I'M SHRINEEL DADIA</p>
           <h1 class="hero-title">AI Implementation<br>&amp; Prototyping<span class="ember">.</span></h1>
           <p class="hero-sub">Early-career AI builder and operations professional. I prototype AI-enabled workflows, integrate APIs, and run real business operations.</p>
           <div class="hero-actions">
-            <a href="#carousel" class="btn-ember">Explore my work →</a>
-            <a href="assets/Shrineel-Dadia-Resume.pdf" download class="btn-ghost">Resume ↓</a>
+            <a href="#carousel" class="btn-ember" data-cursor="hover">Explore my work →</a>
+            <a href="assets/Shrineel-Dadia-Resume.pdf" download class="btn-ghost" data-cursor="hover">Resume ↓</a>
+          </div>
+          <div class="hero-scroll-cue" aria-hidden="true">
+            <span>SCROLL</span>
+            <span class="scroll-line"></span>
           </div>
         </div>
 
         <div class="hero-portrait-wrap reveal">
-          <img src="assets/shrineel-hero.png" alt="Shrineel Dadia" class="hero-portrait">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <img src="assets/shrineel-hero.png" alt="Shrineel Dadia" class="hero-portrait" data-tilt>
+          <span class="portrait-sig">Shrineel D.</span>
         </div>
       </div>
     </section>
@@ -70,11 +89,11 @@
     <!-- 01: ARCH PORTAL STATS + ABOUT SPREAD -->
     <section id="about" class="about-section">
       <div class="portal-wrap reveal">
-        <div class="stat-float sf-left-top">
+        <div class="stat-float sf-left-top" data-tilt>
           <strong>54+</strong>
           <span>Campaign accounts supported across 9+ international markets</span>
         </div>
-        <div class="stat-float sf-left-bot">
+        <div class="stat-float sf-left-bot" data-tilt>
           <strong>10+</strong>
           <span>New B2B client relationships at GD Dadia &amp; Company</span>
         </div>
@@ -86,11 +105,11 @@
           <span class="arch-sig">Shrineel Dadia</span>
         </div>
 
-        <div class="stat-float sf-right-top">
+        <div class="stat-float sf-right-top" data-tilt>
           <strong>33+</strong>
           <span>Search Query Reports &amp; recurring post-buy analyses</span>
         </div>
-        <div class="stat-float sf-right-bot">
+        <div class="stat-float sf-right-bot" data-tilt>
           <strong>02</strong>
           <span>Active AI prototypes: Equities Terminal &amp; Counterfactual AI</span>
         </div>
@@ -98,8 +117,9 @@
 
       <div class="about-spread reveal">
         <div class="about-photo-col">
-          <div class="arch-photo-frame">
-            <img src="assets/shrineel.jpg" alt="Shrineel Dadia">
+          <div class="arch-photo-frame" data-tilt>
+            <img src="assets/shrineel-hero.png" alt="Shrineel Dadia">
+            <span class="frame-tag">EST. 2024 · MUMBAI</span>
           </div>
         </div>
         <div class="about-text-col">
@@ -124,22 +144,22 @@
         <h2 class="dark-title">Click a card to inspect.</h2>
       </div>
 
-      <div class="carousel-stage" id="carouselStage">
-        <div class="c-card" data-idx="0">
+      <div class="carousel-stage" id="carouselStage" data-tilt-stage>
+        <div class="c-card" data-idx="0" data-cursor="hover">
           <span class="c-tag">PROTOTYPE · FINTECH</span>
           <h3>Indian Equities<br>Research Terminal</h3>
           <p>Bloomberg-style research workflow for Indian equities using NVIDIA NIM and API-backed model synthesis in Google Colab.</p>
           <div class="c-stack">Google Colab · NVIDIA NIM · API</div>
         </div>
 
-        <div class="c-card active" data-idx="1">
+        <div class="c-card active" data-idx="1" data-cursor="hover">
           <span class="c-tag">INDEPENDENT RESEARCH</span>
           <h3>Counterfactual<br>Self-Interpretation</h3>
           <p>Research-oriented Python codebase probing how language models explain and respond to counterfactual input perturbations.</p>
           <div class="c-stack">Python · PyTorch · Transformers · scikit-learn</div>
         </div>
 
-        <div class="c-card" data-idx="2">
+        <div class="c-card" data-idx="2" data-cursor="hover">
           <span class="c-tag">PRODUCTION OPS</span>
           <h3>Cross-Market<br>Campaign &amp; B2B Ops</h3>
           <p>Standardized pacing trackers, Search Query Reports (33+ accounts), Looker Studio BI, and GST/Tally workflows.</p>
@@ -148,9 +168,9 @@
       </div>
 
       <div class="carousel-controls">
-        <button id="cPrev" type="button">← Prev</button>
+        <button id="cPrev" type="button" data-cursor="hover">← Prev</button>
         <span id="cCounter">02 / 03</span>
-        <button id="cNext" type="button">Next →</button>
+        <button id="cNext" type="button" data-cursor="hover">Next →</button>
       </div>
     </section>
 
@@ -163,7 +183,7 @@
 
       <div class="project-rows">
         <!-- Project 01 -->
-        <article class="proj-row reveal">
+        <article class="proj-row reveal" data-tilt>
           <div class="proj-info">
             <span class="proj-num">01 · PROTOTYPE</span>
             <h3>AI-Enabled Indian Equities Research Terminal</h3>
@@ -174,8 +194,8 @@
             <div class="demo-bar">
               <span>PROTOTYPE OUTPUT PREVIEW</span>
               <div class="demo-tabs" data-demo="equities">
-                <button class="d-tab active" data-key="reliance" type="button">RELIANCE.NS</button>
-                <button class="d-tab" data-key="tcs" type="button">TCS.NS</button>
+                <button class="d-tab active" data-key="reliance" type="button" data-cursor="hover">RELIANCE.NS</button>
+                <button class="d-tab" data-key="tcs" type="button" data-cursor="hover">TCS.NS</button>
               </div>
             </div>
             <div class="demo-body" id="demo-equities">
@@ -186,20 +206,20 @@
         </article>
 
         <!-- Project 02 -->
-        <article class="proj-row reveal">
+        <article class="proj-row reveal" data-tilt>
           <div class="proj-info">
             <span class="proj-num">02 · EXPLORATORY RESEARCH</span>
             <h3>Counterfactual Self-Interpretation</h3>
             <p>Developing a modular Python codebase exploring counterfactual self-interpretation in language models using PyTorch, Hugging Face Transformers, and scikit-learn.</p>
             <div class="proj-tags"><span>Python</span><span>PyTorch</span><span>Transformers</span><span>scikit-learn</span></div>
-            <a href="https://github.com/SMhrineel8/counterfactual-self-interpretation" target="_blank" class="proj-link">View on GitHub ↗</a>
+            <a href="https://github.com/SMhrineel8/counterfactual-self-interpretation" target="_blank" rel="noopener" class="proj-link" data-cursor="hover">View on GitHub ↗</a>
           </div>
           <div class="proj-demo">
             <div class="demo-bar">
               <span>EXPERIMENT TOGGLE</span>
               <div class="demo-tabs" data-demo="counterfactual">
-                <button class="d-tab active" data-key="base" type="button">Base Prompt</button>
-                <button class="d-tab" data-key="swap" type="button">Counterfactual Swap</button>
+                <button class="d-tab active" data-key="base" type="button" data-cursor="hover">Base Prompt</button>
+                <button class="d-tab" data-key="swap" type="button" data-cursor="hover">Counterfactual Swap</button>
               </div>
             </div>
             <div class="demo-body" id="demo-counterfactual">
@@ -210,7 +230,7 @@
         </article>
 
         <!-- Project 03 -->
-        <article class="proj-row reveal">
+        <article class="proj-row reveal" data-tilt>
           <div class="proj-info">
             <span class="proj-num">03 · PRODUCTION OPERATIONS</span>
             <h3>Cross-Market Media &amp; B2B Workflow Ops</h3>
@@ -221,8 +241,8 @@
             <div class="demo-bar">
               <span>OPERATIONS VIEW</span>
               <div class="demo-tabs" data-demo="ops">
-                <button class="d-tab active" data-key="reprise" type="button">Reprise (54+ Accts)</button>
-                <button class="d-tab" data-key="dadia" type="button">GD Dadia &amp; Co.</button>
+                <button class="d-tab active" data-key="reprise" type="button" data-cursor="hover">Reprise (54+ Accts)</button>
+                <button class="d-tab" data-key="dadia" type="button" data-cursor="hover">GD Dadia &amp; Co.</button>
               </div>
             </div>
             <div class="demo-body" id="demo-ops">
@@ -250,13 +270,15 @@
       </div>
 
       <div class="stack-filters">
-        <button class="s-filter active" data-cat="all" type="button">All (18)</button>
-        <button class="s-filter" data-cat="ai" type="button">AI &amp; LLMs</button>
-        <button class="s-filter" data-cat="ml" type="button">Python &amp; ML</button>
-        <button class="s-filter" data-cat="ops" type="button">Operations &amp; BI</button>
+        <button class="s-filter active" data-cat="all" type="button" data-cursor="hover">All (18)</button>
+        <button class="s-filter" data-cat="ai" type="button" data-cursor="hover">AI &amp; LLMs</button>
+        <button class="s-filter" data-cat="ml" type="button" data-cursor="hover">Python &amp; ML</button>
+        <button class="s-filter" data-cat="ops" type="button" data-cursor="hover">Operations &amp; BI</button>
       </div>
 
-      <div class="bubble-arena" id="bubbleArena"></div>
+      <div class="bubble-arena" id="bubbleArena">
+        <div class="dome" aria-hidden="true"></div>
+      </div>
     </section>
 
     <!-- 05: RADIAL ORBITAL TIMELINE ("Education & experience.") -->
@@ -267,14 +289,15 @@
           <h2 class="dark-title">Education &amp;<br>experience.</h2>
           <div class="orbital-dial" id="orbitalDial">
             <div class="dial-ring"></div>
+            <div class="dial-ring dial-ring-2"></div>
             <div class="dial-center">
               <span id="dialYear">2024—</span>
               <small id="dialIdx">01 / 04</small>
             </div>
-            <button class="dial-node active" data-j="0" style="--a: -60deg" type="button">2024–Now</button>
-            <button class="dial-node" data-j="1" style="--a: 0deg" type="button">2023–24</button>
-            <button class="dial-node" data-j="2" style="--a: 60deg" type="button">2022–23</button>
-            <button class="dial-node" data-j="3" style="--a: 120deg" type="button">2019–22</button>
+            <button class="dial-node active" data-j="0" style="--a: -60deg" type="button" data-cursor="hover">2024–Now</button>
+            <button class="dial-node" data-j="1" style="--a: 0deg" type="button" data-cursor="hover">2023–24</button>
+            <button class="dial-node" data-j="2" style="--a: 60deg" type="button" data-cursor="hover">2022–23</button>
+            <button class="dial-node" data-j="3" style="--a: 120deg" type="button" data-cursor="hover">2019–22</button>
           </div>
         </div>
 
@@ -301,12 +324,12 @@
           <p class="sub-copy">Grounded in Responsible AI, prompt engineering, digital media, and business management.</p>
         </div>
         <div class="proof-list">
-          <div class="proof-row"><span>Microsoft Learn</span><strong>Introduction to Microsoft Responsible AI Approach</strong></div>
-          <div class="proof-row"><span>Microsoft Learn</span><strong>Explore Responsible AI</strong></div>
-          <div class="proof-row"><span>UpGrad</span><strong>Advanced Prompt Engineering with ChatGPT</strong></div>
-          <div class="proof-row"><span>Credential</span><strong>Generative AI Mastermind</strong></div>
-          <div class="proof-row"><span>Google &amp; Meta</span><strong>Google Ads &amp; Facebook Ads Certifications</strong></div>
-          <div class="proof-row"><span>Atlas SkillTech</span><strong>B.Com (BME) · BME Fellowship · GPA 7.25</strong></div>
+          <div class="proof-row" data-tilt><span>Microsoft Learn</span><strong>Introduction to Microsoft Responsible AI Approach</strong></div>
+          <div class="proof-row" data-tilt><span>Microsoft Learn</span><strong>Explore Responsible AI</strong></div>
+          <div class="proof-row" data-tilt><span>UpGrad</span><strong>Advanced Prompt Engineering with ChatGPT</strong></div>
+          <div class="proof-row" data-tilt><span>Credential</span><strong>Generative AI Mastermind</strong></div>
+          <div class="proof-row" data-tilt><span>Google &amp; Meta</span><strong>Google Ads &amp; Facebook Ads Certifications</strong></div>
+          <div class="proof-row" data-tilt><span>Atlas SkillTech</span><strong>B.Com (BME) · BME Fellowship · GPA 7.25</strong></div>
         </div>
       </div>
 
@@ -317,11 +340,18 @@
           <p class="contact-sub">Mumbai, India · +91 98331 29294</p>
         </div>
         <div class="contact-btns">
-          <button id="copyEmailBtn" class="btn-ember" type="button">Copy shrineeldadia@gmail.com</button>
-          <a href="https://github.com/SMhrineel8" target="_blank" class="btn-outline-dark">GitHub ↗</a>
-          <a href="assets/Shrineel-Dadia-Resume.pdf" download class="btn-outline-dark">Resume ↓</a>
+          <button id="copyEmailBtn" class="btn-ember" type="button" data-cursor="hover">Copy shrineeldadia@gmail.com</button>
+          <a href="https://github.com/SMhrineel8" target="_blank" rel="noopener" class="btn-outline-dark" data-cursor="hover">GitHub ↗</a>
+          <a href="assets/Shrineel-Dadia-Resume.pdf" download class="btn-outline-dark" data-cursor="hover">Resume ↓</a>
         </div>
       </div>
+
+      <footer class="site-footer">
+        <span>© <span id="year"></span> Shrineel Dadia · Built with intent in Mumbai.</span>
+        <span class="footer-links">
+          <a href="#hero" data-cursor="hover">Back to top ↑</a>
+        </span>
+      </footer>
     </section>
 
   </main>

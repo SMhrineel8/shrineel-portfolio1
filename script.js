@@ -17,7 +17,7 @@ const scrollProgress = document.getElementById('scrollProgress');
 window.addEventListener('scroll', () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   scrollProgress.style.width = `${(window.scrollY / max) * 100}%`;
-});
+}, { passive: true });
 
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -34,17 +34,23 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-// 3. Hero Parallax + Subtle 3D Tilt
-document.getElementById('hero').addEventListener('mousemove', (e) => {
-  const x = (e.clientX / window.innerWidth - 0.5);
-  const y = (e.clientY / window.innerHeight - 0.5);
-  document.querySelectorAll('.float-card').forEach(card => {
-    const speed = Number(card.dataset.speed);
-    card.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
-  });
+// 3. 3D Flip Cards in Hero
+document.querySelectorAll('.flip-card').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
 });
 
-// 4. 3D Perspective Work Carousel
+// 4. Scroll-Driven Arch Portal Zoom
+const archPortal = document.querySelector('.arch-portal');
+window.addEventListener('scroll', () => {
+  if (!archPortal) return;
+  const rect = archPortal.getBoundingClientRect();
+  const center = window.innerHeight * 0.55;
+  const dist = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - center) / window.innerHeight));
+  const scale = 1.05 - Math.abs(dist) * 0.12;
+  archPortal.style.transform = `scale(${scale.toFixed(3)})`;
+}, { passive: true });
+
+// 5. 3D Perspective Work Carousel
 const cCards = document.querySelectorAll('.c-card');
 const cCounter = document.getElementById('cCounter');
 let cIdx = 1;
@@ -58,7 +64,7 @@ cCards.forEach(c => c.addEventListener('click', () => updateCarousel(Number(c.da
 document.getElementById('cPrev').addEventListener('click', () => updateCarousel(cIdx - 1));
 document.getElementById('cNext').addEventListener('click', () => updateCarousel(cIdx + 1));
 
-// 5. Interactive Project Output Previews
+// 6. Interactive Project Output Previews
 const DEMOS = {
   equities: {
     reliance: { title: 'RELIANCE.NS · Structured Synthesis (Sample)', text: 'Workflow: Fetch NSE snapshot → NVIDIA NIM API summary → Flag data-quality gaps before analyst review. Status: Working prototype.' },
@@ -86,7 +92,7 @@ document.querySelectorAll('.demo-tabs').forEach(group => {
   });
 });
 
-// 6. 2D Gravity + Collision + Draggable Stack Bubbles
+// 7. Scroll-Triggered 2D Gravity + Collision + Draggable Stack Bubbles
 const STACK = [
   { name: 'Claude', cat: 'ai', label: 'AI & LLMs', style: 'ember', r: 44, desc: 'Primary thinking and prototyping partner for scoping workflows and testing prompt reliability.' },
   { name: 'Claude Code', cat: 'ai', label: 'AI & LLMs', style: 'ink', r: 46, desc: 'Agentic coding workflow for iterating on prototypes, scripts, and web builds rapidly.' },
@@ -113,7 +119,6 @@ const bodies = [];
 
 function initPhysics() {
   const W = arena.clientWidth || 900;
-  const H = arena.clientHeight || 420;
   STACK.forEach((item, i) => {
     const el = document.createElement('button');
     el.type = 'button';
@@ -127,8 +132,8 @@ function initPhysics() {
     const body = {
       el, item, r: item.r,
       x: 60 + ((i * 73) % (W - 120)),
-      y: 30 + Math.floor(i / 6) * 55,
-      vx: (Math.random() - 0.5) * 2,
+      y: -40 - Math.floor(i / 6) * 70,
+      vx: (Math.random() - 0.5) * 2.5,
       vy: 0,
       drag: false
     };
@@ -170,7 +175,6 @@ function initPhysics() {
 
         if (b.x < b.r) { b.x = b.r; b.vx *= -0.6; }
         if (b.x > W - b.r) { b.x = W - b.r; b.vx *= -0.6; }
-        if (b.y < b.r) { b.y = b.r; b.vy *= -0.6; }
         if (b.y > H - b.r - 12) { b.y = H - b.r - 12; b.vy *= -0.5; }
       }
       for (let j = i + 1; j < bodies.length; j++) {
@@ -197,7 +201,15 @@ function initPhysics() {
   }
   requestAnimationFrame(step);
 }
-initPhysics();
+
+let physicsStarted = false;
+const stackObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !physicsStarted) {
+    physicsStarted = true;
+    initPhysics();
+  }
+}, { threshold: 0.25 });
+stackObserver.observe(document.getElementById('stack'));
 
 document.querySelectorAll('.s-filter').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -210,7 +222,7 @@ document.querySelectorAll('.s-filter').forEach(btn => {
   });
 });
 
-// 7. Orbital Journey Timeline
+// 8. Orbital Journey Timeline
 const JOURNEY = [
   {
     year: '2024—', idx: '01 / 04', type: 'EXPERIENCE',
@@ -262,7 +274,7 @@ document.querySelectorAll('.dial-node').forEach(node => {
   });
 });
 
-// 8. Copy Email Button
+// 9. Copy Email Button
 const copyBtn = document.getElementById('copyEmailBtn');
 copyBtn.addEventListener('click', () => {
   navigator.clipboard.writeText('shrineeldadia@gmail.com');
